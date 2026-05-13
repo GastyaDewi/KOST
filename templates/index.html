@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Gasta Kost</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .popup {
+        display: none;
+
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.5);
+
+        justify-content: center;
+        align-items: center;
+
+        z-index: 999;
+      }
+
+      .popup-content {
+        background: white;
+
+        width: 500px;
+
+        max-height: 80vh;
+
+        overflow-y: auto;
+
+        padding: 40px;
+
+        border-radius: 25px;
+
+        position: relative;
+      }
+
+      .close-btn {
+        position: absolute;
+
+        top: 20px;
+        right: 25px;
+
+        font-size: 25px;
+
+        cursor: pointer;
+      }
+
+      .room {
+        display: flex;
+
+        justify-content: space-between;
+
+        margin-top: 20px;
+
+        padding: 15px;
+
+        background: #f5f7fa;
+
+        border-radius: 15px;
+      }
+
+      .available {
+        background: #dff5e1;
+
+        color: #2e7d32;
+
+        padding: 8px 15px;
+
+        border-radius: 10px;
+      }
+
+      .full {
+        background: #ffe2e2;
+
+        color: #d32f2f;
+
+        padding: 8px 15px;
+
+        border-radius: 10px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #f5f7fa;
+      }
+
+      /* NAVBAR */
+
+      nav {
+        width: 100%;
+        background: white;
+        padding: 20px 80px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+        position: fixed;
+
+        top: 0;
+
+        left: 0;
+
+        z-index: 999;
+      }
+
+      nav h1 {
+        color: #0f2744;
+        font-size: 30px;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #0f2744;
+        font-weight: bold;
+      }
+
+      .contact-btn {
+        background: #0f2744;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      /* HERO */
+
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 80px;
+        padding-top: 120px;
+
+        gap: 50px;
+      }
+
+      .hero-text {
+        width: 50%;
+      }
+
+      .hero-text h2 {
+        color: #0f2744;
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      .hero-text p {
+        color: gray;
+        font-size: 20px;
+        line-height: 35px;
+        margin-bottom: 30px;
+      }
+
+      .hero-info {
+        display: flex;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .info-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        width: 180px;
+
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .info-card p {
+        color: #7a8594;
+
+        font-size: 15px;
+
+        font-weight: 400;
+      }
+
+      .info-card h3 {
+        color: #0f2744;
+        font-size: 18px;
+      }
+
+      .hero-image {
+        width: 50%;
+      }
+
+      .hero-image img {
+        width: 100%;
+        border-radius: 25px;
+      }
+
+      /* FLOOR SECTION */
+
+      .floor-section {
+        display: flex;
+
+        gap: 20px;
+
+        padding: 80px;
+
+        justify-content: center;
+      }
+
+      .floor-card {
+        width: 48%;
+
+        background: white;
+
+        border-radius: 25px;
+
+        overflow: hidden;
+
+        position: relative;
+
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+        transition: 0.3s;
+      }
+
+      .floor-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .floor-card img {
+        width: 100%;
+
+        height: 280px;
+
+        object-fit: cover;
+      }
+
+      /* BADGE */
+
+      .floor-badge {
+        position: absolute;
+
+        top: 20px;
+        left: 20px;
+
+        background: #0f2744;
+
+        color: white;
+
+        padding: 12px 22px;
+
+        border-radius: 12px;
+
+        font-size: 14px;
+
+        font-weight: 600;
+      }
+
+      /* CONTENT */
+
+      .floor-content {
+        padding: 28px;
+      }
+
+      .floor-content h2 {
+        color: #0f2744;
+
+        font-size: 28px;
+
+        margin-bottom: 10px;
+      }
+
+      .floor-content h4 {
+        color: #0f2744;
+
+        font-size: 18px;
+
+        margin-bottom: 10px;
+
+        font-weight: 500;
+      }
+
+      .floor-content p {
+        color: #6b7280;
+
+        font-size: 16px;
+
+        line-height: 28px;
+
+        margin-bottom: 25px;
+      }
+
+      /* MINI INFO */
+
+      .floor-info {
+        display: flex;
+
+        gap: 20px;
+
+        margin-bottom: 35px;
+
+        flex-wrap: wrap;
+      }
+
+      .mini-info {
+        background: #f5f7fa;
+
+        padding: 14px 18px;
+
+        border-radius: 14px;
+
+        font-size: 17px;
+
+        color: #0f2744;
+
+        font-weight: 500;
+      }
+
+      /* BUTTON */
+
+      .detail-btn {
+        width: 100%;
+
+        padding: 16px;
+
+        background: #0f2744;
+
+        color: white;
+
+        border: none;
+
+        border-radius: 14px;
+
+        font-size: 18px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+      }
+
+      .detail-btn:hover {
+        background: #16375f;
+      }
+
+      /* FACILITIES */
+
+      .facilities {
+        padding: 80px;
+        text-align: center;
+      }
+
+      .facilities h1 {
+        color: #0f2744;
+        font-size: 50px;
+        margin-bottom: 50px;
+      }
+
+      .facility-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+      }
+
+      .facility {
+        background: white;
+        padding: 25px;
+
+        width: 230px;
+
+        border-radius: 20px;
+
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+        transition: 0.3s;
+      }
+
+      .facility:hover {
+        transform: translateY(-5px);
+        background: #0f2744;
+        color: white;
+      }
+
+      /* FOOTER */
+      .gallery {
+        padding: 80px;
+        text-align: center;
+      }
+
+      .gallery h1 {
+        font-size: 50px;
+        color: #0f2744;
+        margin-bottom: 50px;
+      }
+
+      .gallery-container {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+        gap: 25px;
+      }
+
+      .gallery-container img {
+        width: 100%;
+        height: 300px;
+
+        object-fit: cover;
+
+        border-radius: 20px;
+
+        transition: 0.3s;
+
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .gallery-container img:hover {
+        transform: scale(1.03);
+      }
+      footer {
+        background: #0f2744;
+        color: white;
+
+        text-align: center;
+
+        padding: 30px;
+        margin-top: 50px;
+      }
+
+      .popup {
+        display: none;
+
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.5);
+
+        justify-content: center;
+        align-items: center;
+
+        z-index: 9999;
+      }
+
+      .popup-content {
+        background: white;
+
+        width: 500px;
+
+        padding: 40px;
+
+        border-radius: 25px;
+
+        position: relative;
+      }
+
+      .close-btn {
+        position: absolute;
+
+        top: 20px;
+        right: 25px;
+
+        font-size: 25px;
+
+        cursor: pointer;
+      }
+
+      .room {
+        display: flex;
+
+        justify-content: space-between;
+
+        margin-top: 20px;
+
+        padding: 15px;
+
+        background: #f5f7fa;
+
+        border-radius: 15px;
+      }
+
+      .available {
+        background: #dff5e1;
+
+        color: #2e7d32;
+
+        padding: 8px 15px;
+
+        border-radius: 10px;
+      }
+
+      .full {
+        background: #ffe2e2;
+
+        color: #d32f2f;
+
+        padding: 8px 15px;
+
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+
+    <nav>
+      <h1>RAMA MEZANINE KOST</h1>
+
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+
+        <li><a href="#fasilitas">Fasilitas</a></li>
+
+        <li><a href="#galeri">Galeri</a></li>
+
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+
+      <a
+        href="https://wa.me/6281239991908?text=Halo%20saya%20ingin%20bertanya%20tentang%20kost"
+        target="_blank"
+      >
+        <button class="contact-btn">Hubungi Kami</button>
+      </a>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="beranda">
+      <!-- LEFT -->
+
+      <div class="hero-text">
+        <p class="hero-subtitle">— KOST MEZZANINE MODERN</p>
+
+        <h1>
+          Nyaman, Modern,<br />
+          Seperti di Rumah Sendiri
+        </h1>
+
+        <p class="hero-description">
+          Gasta Kost hadir dengan konsep mezzanine modern 2 lantai, total 14
+          kamar dengan fasilitas lengkap.
+        </p>
+
+        <!-- INFO BOX -->
+
+        <div class="hero-info">
+          <div class="info-card">
+            <div class="icon-box">🛏️</div>
+
+            <div>
+              <h3>14 Kamar</h3>
+              <p>Total</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="icon-box">🏢</div>
+
+            <div>
+              <h3>2 Lantai</h3>
+              <p>Modern</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="icon-box">💰</div>
+
+            <div>
+              <h3>Rp 2.500.000</h3>
+              <p>/ Bulan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0" />
+      </div>
+    </section>
+
+    <!-- FLOOR SECTION -->
+
+    <!-- FLOOR SECTION -->
+
+    <section class="floor-section">
+      <!-- LANTAI 1 -->
+
+      <div class="floor-card">
+        <div class="floor-badge">LANTAI 1</div>
+
+        <img
+          src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85"
+        />
+
+        <div class="floor-content">
+          <h2>Lantai 1</h2>
+
+          <h4>Kamar 1 - 7</h4>
+
+          <p>
+            Terdiri dari 7 kamar dengan fasilitas lengkap dan desain modern
+            mezzanine.
+          </p>
+
+          <div class="floor-info">
+            <div class="mini-info">🛏️ 7 Kamar</div>
+
+            <div class="mini-info">🏢 Mezzanine</div>
+
+            <div class="mini-info">✅ Full Fasilitas</div>
+          </div>
+
+          <button class="detail-btn" onclick="openPopup()">
+            Lihat Detail Kamar
+          </button>
+        </div>
+      </div>
+
+      <!-- LANTAI 2 -->
+
+      <div class="floor-card">
+        <div class="floor-badge">LANTAI 2</div>
+
+        <img
+          src="https://images.unsplash.com/photo-1494526585095-c41746248156"
+        />
+
+        <div class="floor-content">
+          <h2>Lantai 2</h2>
+
+          <h4>Kamar 8 - 14</h4>
+
+          <p>
+            Terdiri dari 7 kamar dengan fasilitas lengkap dan desain modern
+            mezzanine.
+          </p>
+
+          <div class="floor-info">
+            <div class="mini-info">🛏️ 7 Kamar</div>
+
+            <div class="mini-info">🏢 Mezzanine</div>
+
+            <div class="mini-info">✅ Full Fasilitas</div>
+          </div>
+
+          <button class="detail-btn" onclick="openPopup()">
+            Lihat Detail Kamar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASILITAS -->
+
+    <section class="facilities" id="fasilitas">
+      <h1>Fasilitas Kost</h1>
+
+      <div class="facility-container">
+        <div class="facility">❄️ AC</div>
+
+        <div class="facility">🚿 Water Heater</div>
+
+        <div class="facility">🛏️ Bed</div>
+
+        <div class="facility">🛋️ Sofa Bed</div>
+
+        <div class="facility">🍳 Kitchen Set</div>
+
+        <div class="facility">📺 TV</div>
+
+        <div class="facility">👕 Lemari Pakaian</div>
+
+        <div class="facility">🧊 Kulkas</div>
+
+        <div class="facility">📶 WiFi</div>
+
+        <div class="facility">🧹 Free Cleaning Service</div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+
+    <section class="gallery" id="galeri">
+      <h1>Galeri Kost</h1>
+
+      <div class="gallery-container">
+        <img
+          src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85"
+        />
+
+        <img
+          src="https://images.unsplash.com/photo-1494526585095-c41746248156"
+        />
+
+        <img
+          src="https://images.unsplash.com/photo-1484154218962-a197022b5858"
+        />
+
+        <img
+          src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688"
+        />
+
+        <img
+          src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267"
+        />
+
+        <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0" />
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer id="kontak">
+      <h2>GASTA KOST</h2>
+
+      <p>Modern Mezzanine Living</p>
+    </footer>
+    <!-- POPUP -->
+
+    <div class="popup" id="popup">
+      <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()"> ✕ </span>
+
+        <h2>Detail Kamar Lantai 1</h2>
+
+        <p>Kamar 1 - 7</p>
+
+        <div class="room-list">
+          <div class="room">
+            <h3>Kamar 1</h3>
+            <span class="available">Tersedia</span>
+          </div>
+
+          <div class="room">
+            <h3>Kamar 2</h3>
+            <span class="available">Tersedia</span>
+          </div>
+
+          <div class="room">
+            <h3>Kamar 3</h3>
+            <span class="full">Terisi</span>
+          </div>
+
+          <div class="room">
+            <h3>Kamar 4</h3>
+            <span class="available">Tersedia</span>
+          </div>
+
+          <div class="room">
+            <h3>Kamar 5</h3>
+            <span class="full">Terisi</span>
+          </div>
+
+          <div class="room">
+            <h3>Kamar 6</h3>
+            <span class="available">Tersedia</span>
+          </div>
+
+          <div class="room">
+            <h3>Kamar 7</h3>
+            <span class="available">Tersedia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function openPopup() {
+        document.getElementById("popup").style.display = "flex";
+      }
+
+      function closePopup() {
+        document.getElementById("popup").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
